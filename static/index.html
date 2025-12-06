@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Deployment Search</title>
+</head>
+<body>
+  <h2>Search Deployment Records</h2>
+
+  <input id="site" placeholder="Enter Site ID">
+  <button onclick="search()">Search</button>
+
+  <br><br>
+
+  <table id="results" border="1" cellpadding="5"></table>
+
+  <script>
+    async function search() {
+      const site = document.getElementById("site").value;
+      const res = await fetch(`/search?site_id=${site}`);
+      const data = await res.json();
+
+      const table = document.getElementById("results");
+      table.innerHTML = "";
+
+      if (!data.length) {
+        table.innerHTML = "<tr><td>No records found</td></tr>";
+        return;
+      }
+
+      let header = "<tr>";
+      Object.keys(data[0]).forEach(col => header += `<th>${col}</th>`);
+      header += "</tr>";
+      table.innerHTML += header;
+
+      data.forEach(row => {
+        let r = "<tr>";
+        Object.values(row).forEach(val => r += `<td>${val}</td>`);
+        r += "</tr>";
+        table.innerHTML += r;
+      });
+    }
+  </script>
+
+</body>
+</html>
